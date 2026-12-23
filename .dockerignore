@@ -1,0 +1,9 @@
+node_modules
+backend/node_modules
+.git
+.env
+*.db
+*.sqlite
+*.log
+*.tar.gz
+data

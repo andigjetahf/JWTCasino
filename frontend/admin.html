@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JWTCasino — Administrator Vault</title>
+  <link rel="stylesheet" href="/assets/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">JC</span>
+      <span>JWTCasino Admin Vault</span>
+    </div>
+    <nav class="nav-actions">
+      <a class="btn btn-sm" href="/dashboard.html">Back to Lobby</a>
+      <button type="button" id="logout-btn" class="btn btn-danger btn-sm">Sign Out</button>
+    </nav>
+  </header>
+
+  <main class="container" id="admin-root">
+    <section class="card">
+      <h1>Administrator Vault Console</h1>
+      <p class="muted">Restricted to accounts holding administrator role privileges and a valid audit ticket.</p>
+      <div id="admin-message" class="alert alert-info">Checking administrator authorization...</div>
+
+      <div id="vault-panel" class="hidden">
+        <div class="form-group" style="max-width: 360px;">
+          <label for="vault-ticket-input">X-Vault-Ticket Header</label>
+          <input id="vault-ticket-input" type="text" placeholder="Enter audit ticket from notices">
+        </div>
+        <button type="button" id="unlock-flag-btn" class="btn btn-primary">Request Vault Flag</button>
+        <div id="vault-result" style="margin-top: 16px;"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/assets/app.js"></script>
+</body>
+</html>

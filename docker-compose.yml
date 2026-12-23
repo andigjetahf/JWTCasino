@@ -1,0 +1,38 @@
+services:
+  jwt-casino-red:
+    build: .
+    image: jwt-casino:v1.0
+    container_name: test-jwt-casino-red
+    ports:
+      - "3001:3000"
+    environment:
+      CASINO_MODE: red
+      CTF_FLAG: "CTF{test_red_local}"
+      CASINO_JWT_SECRET: "local-dev-casino-secret-change-in-env"
+    volumes:
+      - red_data:/app/data
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+
+  jwt-casino-blue:
+    build: .
+    image: jwt-casino:v1.0
+    container_name: test-jwt-casino-blue
+    ports:
+      - "3002:3000"
+    environment:
+      CASINO_MODE: blue
+      CTF_FLAG: "CTF{test_blue_local}"
+      CASINO_JWT_SECRET: "local-dev-casino-secret-change-in-env"
+    volumes:
+      - blue_data:/app/data
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+
+volumes:
+  red_data:
+  blue_data:

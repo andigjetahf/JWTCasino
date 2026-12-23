@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JWTCasino</title>
+  <link rel="stylesheet" href="/assets/styles.css">
+</head>
+<body>
+  <main class="container narrow">
+    <section class="card">
+      <h1>JWTCasino</h1>
+      <p class="muted" id="entry-status">Checking active challenge mode...</p>
+      <div class="nav-actions">
+        <a class="btn btn-primary" href="/login.html">Casino Login</a>
+        <a class="btn btn-blue" href="/soc.html">Blue Team SOC</a>
+      </div>
+    </section>
+  </main>
+  <script>
+    (async function () {
+      try {
+        var res = await fetch('/api/status');
+        var data = await res.json();
+        window.location.href = data.mode === 'blue' ? '/soc.html' : '/login.html';
+      } catch (e) {
+        document.getElementById('entry-status').textContent = 'Select a portal below.';
+      }
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JWTCasino — Player Access</title>
+  <link rel="stylesheet" href="/assets/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">JC</span>
+      <span>JWTCasino Portal</span>
+    </div>
+    <span class="badge badge-gold">Token-Authenticated Casino</span>
+  </header>
+
+  <main class="container narrow">
+    <section class="card">
+      <h1>Account Access</h1>
+      <p class="muted">Sign in to view your chip balance, session status, and internal casino announcements.</p>
+
+      <div class="tabs">
+        <button type="button" class="tab-btn active" id="tab-login">Login</button>
+        <button type="button" class="tab-btn" id="tab-register">Register</button>
+      </div>
+
+      <div id="auth-message" class="alert hidden"></div>
+
+      <form id="auth-form">
+        <div class="form-group">
+          <label for="username">Username</label>
+          <input id="username" type="text" autocomplete="username" required placeholder="e.g. player">
+        </div>
+        <div class="form-group">
+          <label for="password">Password</label>
+          <input id="password" type="password" autocomplete="current-password" required placeholder="Enter password">
+        </div>
+        <button type="submit" id="auth-submit-btn" class="btn btn-primary" style="width: 100%;">
+          Sign In to Casino
+        </button>
+      </form>
+
+      <div class="alert alert-info" style="margin-top: 18px; margin-bottom: 0;">
+        Demo player account: <span class="mono">player</span> / <span class="mono">PlayerDemo!2026</span> (or register a new account).
+      </div>
+    </section>
+  </main>
+
+  <script src="/assets/app.js"></script>
+</body>
+</html>

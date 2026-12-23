@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JWTCasino — Player Dashboard</title>
+  <link rel="stylesheet" href="/assets/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark">JC</span>
+      <span>JWTCasino Lobby</span>
+    </div>
+    <nav class="nav-actions">
+      <a class="btn btn-sm" href="/admin.html">Admin Vault</a>
+      <button type="button" id="logout-btn" class="btn btn-danger btn-sm">Sign Out</button>
+    </nav>
+  </header>
+
+  <main class="container" id="profile-section">
+    <div id="dashboard-message" class="alert hidden"></div>
+
+    <section class="grid-4">
+      <div class="stat-box">
+        <div class="stat-label">Player</div>
+        <div class="stat-value" id="stat-username">-</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">Balance</div>
+        <div class="stat-value" id="stat-balance">$0</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">Account Tier</div>
+        <div class="stat-value" id="stat-tier">-</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">Session Role</div>
+        <div class="stat-value"><span id="stat-role" class="badge badge-emerald">user</span></div>
+      </div>
+    </section>
+
+    <div class="grid-2">
+      <section class="card">
+        <h2>JWT Session Telemetry</h2>
+        <p class="muted">
+          Status: <strong id="jwt-status-text">-</strong> | Reference:
+          <span class="mono" id="support-ref-text">-</span>
+        </p>
+        <pre class="code-block" id="decoded-token-pre">Loading session...</pre>
+      </section>
+
+      <section class="card">
+        <h2>Internal Casino Announcements</h2>
+        <p class="muted">Review operational notices associated with your session reference.</p>
+        <button type="button" id="load-notices-btn" class="btn btn-primary btn-sm" style="margin-bottom: 14px;">
+          Load Announcements
+        </button>
+        <div id="notices-list">
+          <div class="muted">Click "Load Announcements" to fetch current casino notices.</div>
+        </div>
+      </section>
+    </div>
+
+    <section class="card">
+      <h2>Recent Ledger Transactions</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Type</th>
+              <th>Amount</th>
+              <th>Note</th>
+              <th>Timestamp</th>
+            </tr>
+          </thead>
+          <tbody id="transactions-body"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="/assets/app.js"></script>
+</body>
+</html>

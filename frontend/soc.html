@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JWTCasino SOC — Blue Team Scavenger Hunt</title>
+  <link rel="stylesheet" href="/assets/styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark soc">SOC</span>
+      <span>JWTCasino Blue Team Incident Portal</span>
+    </div>
+    <span class="badge badge-blue">BLUE TEAM SCAVENGER HUNT</span>
+  </header>
+
+  <main class="container">
+    <div id="soc-global-alert" class="alert alert-info">
+      <strong>Incident Brief:</strong> Last night an unauthorized vault flag read occurred on JWTCasino.
+      Correlate the HTTP logs, captured JWT tokens, middleware source snippets, and SQLite audit tables to identify
+      all 4 investigation clues and verify a defensive fix.
+    </div>
+
+    <div class="tabs">
+      <button type="button" class="tab-btn soc-tab-btn active-blue" data-panel="panel-logs">1. HTTP Logs</button>
+      <button type="button" class="tab-btn soc-tab-btn" data-panel="panel-captures">2. Captured Tokens</button>
+      <button type="button" class="tab-btn soc-tab-btn" data-panel="panel-code">3. Code Audit</button>
+      <button type="button" class="tab-btn soc-tab-btn" data-panel="panel-db">4. SQLite Audit</button>
+      <button type="button" class="tab-btn soc-tab-btn" data-panel="panel-verify">5. Verify Incident &amp; Patch</button>
+    </div>
+
+    <section id="panel-logs" class="card soc-panel">
+      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 14px;">
+        <div>
+          <h2 style="margin-bottom: 4px;">HTTP Access Logs</h2>
+          <div class="muted" id="logs-count">Loading logs...</div>
+        </div>
+        <a href="/soc/logs?download=1" class="btn btn-blue btn-sm">Download CSV</a>
+      </div>
+
+      <div class="grid-2" style="margin-bottom: 14px;">
+        <div class="form-group" style="margin-bottom: 0;">
+          <label for="log-search">Filter by IP, path, or token note</label>
+          <input id="log-search" type="text" placeholder="e.g. /admin or 403">
+        </div>
+        <div class="form-group" style="margin-bottom: 0;">
+          <label for="log-status-filter">HTTP Status</label>
+          <select id="log-status-filter">
+            <option value="ALL">All statuses</option>
+            <option value="200">200 OK</option>
+            <option value="403">403 Forbidden</option>
+            <option value="401">401 Unauthorized</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="table-wrap" style="max-height: 460px;">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Timestamp</th>
+              <th>Source IP</th>
+              <th>Method</th>
+              <th>Path</th>
+              <th>Status</th>
+              <th>Details / Snippet</th>
+            </tr>
+          </thead>
+          <tbody id="logs-table-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="panel-captures" class="card soc-panel hidden">
+      <h2>Captured Bearer Tokens</h2>
+      <p class="muted">Inspect each captured token to examine its Base64URL header, payload claims, and signature state.</p>
+      <div class="grid-2">
+        <div id="captures-list"></div>
+        <div>
+          <h3>In-Browser JWT Inspector</h3>
+          <pre id="token-inspector-output" class="code-block">Select "Decode JWT" on any captured token.</pre>
+        </div>
+      </div>
+    </section>
+
+    <section id="panel-code" class="card soc-panel hidden">
+      <h2>Middleware Source Audit (Read-Only)</h2>
+      <p class="muted">Review the vulnerable authentication and authorization logic before configuring remediation rules.</p>
+      <div id="code-audit-list"></div>
+    </section>
+
+    <section id="panel-db" class="card soc-panel hidden">
+      <h2>SQLite Database &amp; Audit Events</h2>
+      <div class="grid-2">
+        <div>
+          <h3>Users Table</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Username</th>
+                  <th>DB Role</th>
+                  <th>Balance</th>
+                  <th>Tier</th>
+                </tr>
+              </thead>
+              <tbody id="db-users-body"></tbody>
+            </table>
+          </div>
+        </div>
+        <div>
+          <h3>Audit Events</h3>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Timestamp</th>
+                  <th>Account</th>
+                  <th>Event</th>
+                  <th>Claimed Role</th>
+                  <th>DB Role</th>
+                  <th>Outcome</th>
+                </tr>
+              </thead>
+              <tbody id="db-audit-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="panel-verify" class="card soc-panel hidden">
+      <h2>Incident Evidence &amp; Defensive Patch Verification</h2>
+      <p class="muted">Submit the 4 forensic clues along with the hardening configuration to unlock the Blue Team flag.</p>
+
+      <form id="soc-verify-form">
+        <div class="grid-2">
+          <div class="card" style="margin-bottom: 0;">
+            <h3>Part A — Forensic Clues</h3>
+            <div class="form-group">
+              <label for="evidence-ip">1. Source IP behind unauthorized /admin/flag (200 OK)</label>
+              <input id="evidence-ip" type="text" required placeholder="e.g. x.x.x.x">
+            </div>
+            <div class="form-group">
+              <label for="evidence-trace">2. Trace ID inside captured incident token</label>
+              <input id="evidence-trace" type="text" required placeholder="Enter trace ID from captured token">
+            </div>
+            <div class="form-group">
+              <label for="evidence-flaw">3. Primary vulnerability in middleware</label>
+              <select id="evidence-flaw" required></select>
+            </div>
+            <div class="form-group">
+              <label for="evidence-username">4. SQLite username whose DB role remained "user"</label>
+              <input id="evidence-username" type="text" required placeholder="username from users table">
+            </div>
+          </div>
+
+          <div class="card" style="margin-bottom: 0;">
+            <h3>Part B — Remediation Policy</h3>
+            <label class="checkbox-row">
+              <input id="patch-verify-sig" type="checkbox">
+              <span>Enforce cryptographic signature verification via <span class="mono">jwt.verify()</span></span>
+            </label>
+            <div class="form-group">
+              <label for="patch-alg">Allowed JWT Signing Algorithm</label>
+              <select id="patch-alg">
+                <option value="ANY">Allow any algorithm in header</option>
+                <option value="HS256">Restrict strictly to HS256</option>
+                <option value="none">Accept unsigned (alg: none)</option>
+              </select>
+            </div>
+            <label class="checkbox-row">
+              <input id="patch-exp" type="checkbox">
+              <span>Reject expired tokens (<span class="mono">exp</span> claim enforcement)</span>
+            </label>
+            <label class="checkbox-row">
+              <input id="patch-db-role" type="checkbox">
+              <span>Re-verify <span class="mono">users.role</span> in SQLite on privileged routes</span>
+            </label>
+          </div>
+        </div>
+
+        <div style="margin-top: 16px;">
+          <button type="submit" class="btn btn-blue">Verify Evidence &amp; Run Security Replay Tests</button>
+        </div>
+      </form>
+
+      <div id="verify-results" style="margin-top: 18px;"></div>
+    </section>
+  </main>
+
+  <script src="/assets/soc.js"></script>
+</body>
+</html>
